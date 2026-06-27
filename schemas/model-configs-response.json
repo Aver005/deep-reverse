@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DeepSeek API - Model Configs",
+  "type": "object",
+  "properties": {
+    "code": { "type": "integer" },
+    "msg": { "type": "string" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "biz_code": { "type": "integer" },
+        "biz_msg": { "type": "string" },
+        "biz_data": {
+          "type": "object",
+          "properties": {
+            "version": { "type": "integer" },
+            "settings": {
+              "type": "object",
+              "properties": {
+                "model_configs": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "integer" },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "model_type": { "type": "string" },
+                          "name": { "type": "string" },
+                          "description": { "type": "string" },
+                          "welcome_msg": { "type": "string" },
+                          "is_default": { "type": "boolean" },
+                          "enabled": { "type": "boolean" },
+                          "switchable": { "type": "boolean" },
+                          "show_model_name_in_session": { "type": "boolean" },
+                          "edit_quota": { "type": "integer" },
+                          "regenerate_quota": { "type": "integer" },
+                          "input_character_limit": { "type": "integer" },
+                          "think_feature": { "type": ["object", "null"] },
+                          "search_feature": { "type": ["object", "null"] },
+                          "regenerate_options": { "type": ["array", "null"] },
+                          "file_feature": {
+                            "type": ["object", "null"],
+                            "properties": {
+                              "token_limit": { "type": "integer" },
+                              "token_limit_with_thinking": { "type": "integer" },
+                              "max_input_file_count": { "type": "integer" },
+                              "max_upload_file_size": { "type": "integer" },
+                              "support_file_exts": {
+                                "type": "array",
+                                "items": { "type": "string" }
+                              },
+                              "conflict_with_search": { "type": "boolean" },
+                              "vision": { "type": "boolean" },
+                              "enable_thumbnail": { "type": "boolean" }
+                            }
+                          },
+                          "tips": {
+                            "type": "object",
+                            "properties": {
+                              "upload_panel_hint": { "type": "string" }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

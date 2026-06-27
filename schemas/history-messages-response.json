@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DeepSeek API - History Messages Response",
+  "type": "object",
+  "properties": {
+    "code": { "type": "integer" },
+    "msg": { "type": "string" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "biz_code": { "type": "integer" },
+        "biz_msg": { "type": "string" },
+        "biz_data": {
+          "type": "object",
+          "properties": {
+            "chat_session": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string", "format": "uuid" },
+                "title": { "type": ["string", "null"] },
+                "title_type": { "type": "string", "enum": ["WIP", "SYSTEM", "USER"] },
+                "model_type": { "type": "string", "enum": ["default", "expert", "vision"] },
+                "pinned": { "type": "boolean" },
+                "updated_at": { "type": "number" },
+                "seq_id": { "type": "integer" },
+                "agent": { "type": "string" },
+                "version": { "type": "integer" },
+                "is_empty": { "type": "boolean" },
+                "current_message_id": { "type": ["integer", "null"] },
+                "inserted_at": { "type": "number" }
+              }
+            },
+            "chat_messages": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/message" }
+            },
+            "cache_control": { "type": "string", "enum": ["REPLACE", "APPEND", "PREPEND"] },
+            "cache_reset_at": { "type": "number" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "message": {
+      "type": "object",
+      "properties": {
+        "message_id": { "type": "integer" },
+        "parent_id": { "type": ["integer", "null"] },
+        "model": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "ASSISTANT"] },
+        "thinking_enabled": { "type": "boolean" },
+        "ban_edit": { "type": "boolean" },
+        "ban_regenerate": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["WIP", "FINISHED", "ABORTED"] },
+        "incomplete_message": { "type": ["string", "null"] },
+        "accumulated_token_usage": { "type": "integer" },
+        "feedback": { "type": ["string", "null"], "enum": ["like", "dislike", null] },
+        "inserted_at": { "type": "number" },
+        "search_enabled": { "type": "boolean" },
+        "fragments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "integer" },
+              "type": { "type": "string", "enum": ["REQUEST", "RESPONSE", "THINK"] },
+              "content": { "type": "string" },
+              "elapsed_secs": { "type": ["number", "null"] },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": { "type": "string" },
+                    "title": { "type": "string" },
+                    "content": { "type": "string" }
+                  }
+                }
+              },
+              "stage_id": { "type": "integer" }
+            }
+          }
+        },
+        "conversation_mode": { "type": "string" },
+        "has_pending_fragment": { "type": "boolean" },
+        "auto_continue": { "type": "boolean" },
+        "search_triggered": { "type": "boolean" }
+      }
+    }
+  }
+}

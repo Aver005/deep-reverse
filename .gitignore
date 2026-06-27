@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+captured-data/
+analysis/
+*.log
+.playwright-mcp/

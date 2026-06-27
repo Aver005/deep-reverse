@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DeepSeek API - POW Challenge Response",
+  "type": "object",
+  "properties": {
+    "code": { "type": "integer" },
+    "msg": { "type": "string" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "biz_code": { "type": "integer" },
+        "biz_msg": { "type": "string" },
+        "biz_data": {
+          "type": "object",
+          "properties": {
+            "challenge": {
+              "type": "object",
+              "properties": {
+                "algorithm": { "type": "string", "const": "DeepSeekHashV1" },
+                "challenge": { "type": "string" },
+                "salt": { "type": "string" },
+                "signature": { "type": "string" },
+                "difficulty": { "type": "integer" },
+                "expire_at": { "type": "integer" },
+                "expire_after": { "type": "integer" },
+                "target_path": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

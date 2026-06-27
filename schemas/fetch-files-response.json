@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DeepSeek API - Fetch Files Response",
+  "type": "object",
+  "properties": {
+    "code": { "type": "integer" },
+    "msg": { "type": "string" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "biz_code": { "type": "integer" },
+        "biz_msg": { "type": "string" },
+        "biz_data": {
+          "type": "object",
+          "properties": {
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string", "pattern": "^file-" },
+                  "status": { "type": "string", "enum": ["PENDING", "SUCCESS", "FAILED"] },
+                  "file_name": { "type": "string" },
+                  "from_share": { "type": "boolean" },
+                  "file_size": { "type": "integer" },
+                  "model_kind": { "type": "string", "enum": ["NORMAL", "R1"] },
+                  "token_usage": { "type": ["integer", "null"] },
+                  "error_code": { "type": ["string", "null"] },
+                  "inserted_at": { "type": "number" },
+                  "updated_at": { "type": "number" },
+                  "signed_path": { "type": "string" },
+                  "is_image": { "type": "boolean" },
+                  "audit_result": { "type": ["string", "null"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DeepSeek API - Login Request",
+  "type": "object",
+  "properties": {
+    "email": { "type": "string", "format": "email" },
+    "mobile": { "type": "string", "default": "" },
+    "password": { "type": "string" },
+    "area_code": { "type": "string", "default": "" },
+    "device_id": { "type": "string" },
+    "os": { "type": "string", "enum": ["web", "ios", "android"] }
+  },
+  "required": ["email", "password", "device_id", "os"]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "deep-reverse",
+  "version": "2.0.0",
+  "description": "Reverse-engineered API specification for chat.deepseek.com",
+  "type": "module",
+  "scripts": {
+    "login": "bun run scripts/login.ts",
+    "chat": "bun run scripts/chat.ts",
+    "upload": "bun run scripts/upload.ts",
+    "sessions": "bun run scripts/sessions.ts",
+    "user": "bun run scripts/user.ts",
+    "messages": "bun run scripts/messages.ts",
+    "share": "bun run scripts/share.ts",
+    "search": "bun run scripts/search.ts",
+    "export": "bun run scripts/export.ts",
+    "telemetry": "bun run scripts/telemetry.ts",
+    "capture": "bun run scripts/capture.ts",
+    "analyze": "bun run scripts/analyze.ts",
+    "typecheck": "bun x tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.7.0",
+    "wabt": "^1.0.39"
+  },
+  "dependencies": {
+    "playwright": "^1.61.0"
+  }
+}

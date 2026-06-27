@@ -1,0 +1,8 @@
+dist/
+node_modules/
+.dev/
+.playwright-mcp/
+.git/
+captured-data/
+analysis/
+test-upload.txt

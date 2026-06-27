@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DeepSeek API - Message Feedback Request",
+  "type": "object",
+  "properties": {
+    "chat_session_id": { "type": "string", "format": "uuid" },
+    "message_id": { "type": "integer" },
+    "feedback": { "type": "string", "enum": ["like", "dislike"] }
+  },
+  "required": ["chat_session_id", "message_id", "feedback"]
+}

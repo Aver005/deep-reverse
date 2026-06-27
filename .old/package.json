@@ -1,0 +1,17 @@
+{
+  "name": "deep-reverse",
+  "module": "index.ts",
+  "type": "module",
+  "scripts": {
+    "capture": "bun run scripts/capture.ts",
+    "analyze": "bun run scripts/analyze.ts",
+    "typecheck": "bun x tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "playwright": "^1.61.0"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DeepSeek API - Login Response",
+  "type": "object",
+  "properties": {
+    "code": { "type": "integer" },
+    "msg": { "type": "string" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "biz_code": { "type": "integer" },
+        "biz_msg": { "type": "string" },
+        "biz_data": {
+          "type": "object",
+          "properties": {
+            "code": { "type": "integer" },
+            "msg": { "type": "string" },
+            "user": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string", "format": "uuid" },
+                "token": { "type": "string" },
+                "email": { "type": "string" },
+                "mobile_number": { "type": "string" },
+                "area_code": { "type": "string" },
+                "status": { "type": "integer" },
+                "id_profile": { "type": ["string", "null"] },
+                "id_profiles": { "type": "array", "items": { "type": "string" } },
+                "chat": {
+                  "type": "object",
+                  "properties": {
+                    "is_muted": { "type": "integer" },
+                    "mute_until": { "type": ["string", "null"] }
+                  }
+                },
+                "has_legacy_chat_history": { "type": "boolean" },
+                "need_birthday": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

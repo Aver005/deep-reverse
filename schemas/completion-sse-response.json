@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DeepSeek API - Chat Completion SSE Response",
+  "description": "Server-Sent Events stream from /api/v0/chat/completion",
+  "oneOf": [
+    {
+      "title": "Ready Event",
+      "type": "object",
+      "properties": {
+        "event": { "const": "ready" },
+        "data": {
+          "type": "object",
+          "properties": {
+            "request_message_id": { "type": "integer" },
+            "response_message_id": { "type": "integer" },
+            "model_type": { "type": "string" }
+          }
+        }
+      }
+    },
+    {
+      "title": "Update Session Event",
+      "type": "object",
+      "properties": {
+        "event": { "const": "update_session" },
+        "data": {
+          "type": "object",
+          "properties": {
+            "updated_at": { "type": "number" }
+          }
+        }
+      }
+    },
+    {
+      "title": "Response Data Event",
+      "type": "object",
+      "properties": {
+        "event": { "type": "null" },
+        "data": {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "object",
+              "properties": {
+                "response": {
+                  "type": "object",
+                  "properties": {
+                    "message_id": { "type": "integer" },
+                    "parent_id": { "type": "integer" },
+                    "model": { "type": "string" },
+                    "role": { "type": "string", "enum": ["USER", "ASSISTANT"] },
+                    "thinking_enabled": { "type": "boolean" },
+                    "ban_edit": { "type": "boolean" },
+                    "ban_regenerate": { "type": "boolean" },
+                    "status": { "type": "string", "enum": ["WIP", "FINISHED", "ABORTED"] },
+                    "incomplete_message": { "type": ["string", "null"] },
+                    "accumulated_token_usage": { "type": "integer" },
+                    "feedback": { "type": ["object", "null"] },
+                    "inserted_at": { "type": "number" },
+                    "search_enabled": { "type": "boolean" },
+                    "fragments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "integer" },
+                          "type": { "type": "string", "enum": ["REQUEST", "RESPONSE", "THINK"] },
+                          "content": { "type": "string" },
+                          "elapsed_secs": { "type": ["number", "null"] },
+                          "references": { "type": "array" },
+                          "stage_id": { "type": "integer" }
+                        }
+                      }
+                    },
+                    "conversation_mode": { "type": "string" },
+                    "has_pending_fragment": { "type": "boolean" },
+                    "auto_continue": { "type": "boolean" },
+                    "search_triggered": { "type": "boolean" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Content Append Event",
+      "type": "object",
+      "properties": {
+        "event": { "type": "null" },
+        "data": {
+          "type": "object",
+          "properties": {
+            "p": { "type": "string" },
+            "o": { "const": "APPEND" },
+            "v": { "type": "string" }
+          }
+        }
+      }
+    },
+    {
+      "title": "Title Event",
+      "type": "object",
+      "properties": {
+        "event": { "const": "title" },
+        "data": {
+          "type": "object",
+          "properties": {
+            "content": { "type": "string" }
+          }
+        }
+      }
+    },
+    {
+      "title": "Close Event",
+      "type": "object",
+      "properties": {
+        "event": { "const": "close" },
+        "data": {
+          "type": "object",
+          "properties": {
+            "click_behavior": { "type": "string" },
+            "auto_resume": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  ]
+}

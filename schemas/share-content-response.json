@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DeepSeek API - Share Content Response",
+  "type": "object",
+  "properties": {
+    "code": { "type": "integer" },
+    "msg": { "type": "string" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "biz_code": { "type": "integer" },
+        "biz_msg": { "type": "string" },
+        "biz_data": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "messages": { "type": "array" },
+            "model_type": { "type": "string", "enum": ["default", "expert", "vision"] }
+          }
+        }
+      }
+    }
+  }
+}
